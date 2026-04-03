@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/header.ejs') %>
+
+<body class="bg-light">
+    <div class="container py-5">
+        <div class="text-center mb-4">
+            <h1 class="fw-bold"> Quote Finder </h1> 
+        </div> 
+
+        <div class="card shadow-sm p-4">
+            <form class="mb-3" action="/searchByKeyword"> 
+                <label class="form-label">Keyword: </label> 
+                <input class="form-control mb-2" type="text" name="keyword" placeholder="Enter keyword"> 
+                <button class="btn btn-light btn-outline-primary">Search by Keyword</button> 
+            </form>
+            <br>
+            <form class="mb-3" action="/searchByAuthor">
+                <label class="form-label">Author:</label>
+                <select class="form-select mb-2" name="authorId">
+                    <% for (author of authors) { %>
+                    <option value="<%=author.authorId%>">
+                        <%=author.firstName%> <%=author.lastName%>
+                    </option>
+                <% } %>
+                </select>
+                <button class="btn btn-light btn-outline-primary">Search by Author</button>
+            </form>
+            <form class="mb-3" action="/searchByCategory">
+                <label class="form-label">Category:</label>
+                <select class="form-select mb-2" name="category">
+                    <% for (category of categories) { %>
+                    <option value="<%=category.category%>">
+                        <%=category.category%>
+                    </option>
+                <% } %>
+                </select>
+                <button class="btn btn-light btn-outline-primary">Search by Category</button>
+            </form>
+            <form class="mb-3" action="/searchByLikes">
+                <label class="form-label">Likes Range:</label> <br>
+                <input class="form-control mb-2" type="text" name="min" placeholder="min" style="max-width: 140px;">
+                <input class="form-control mb-2" type="text" name="max" placeholder="max" style="max-width: 140px;">
+                <button class="btn btn-light btn-outline-primary">Search by Likes</button>
+            </form>
+        </div>
+    </div>
+
+    <%- include('partials/footer.ejs') %>
+</body>
+</html>

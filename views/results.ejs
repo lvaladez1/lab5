@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/header.ejs') %>
+<body class="bg-light">
+    <%- include('partials/head.ejs')%>
+    <div class="container py-5">
+        <h1 class="text-center mb-4">Quote Found</h1>
+
+        <% for (const i of quotes) { %>
+            <div class="card text-bg-light border-secondary mb-3">
+                <div class="card-header">
+                    Quote
+                </div>
+
+                <div class="card-body">
+                    <blockquote class="blockquote mb-0">
+                        <p class="card-text"><%= i.quote %></p>
+                        <footer class="blockquote-footer">
+                            <em>
+                            <a href="#" id="<%= i.authorId %>" class="card-link">
+                                <%= i.firstName %> <%= i.lastName %>
+                            </a>
+                        </em>
+                        </footer>
+                    </blockquote>
+                </div>
+            </div>
+        <% } %>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal fade" id="authorModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+        <div class="modal-header">
+            <h1 class="modal-title fs-5" id="exampleModalLabel">Author Information</h1>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+            <div id="authorInfo"></div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+        </div>
+    </div>
+    </div>
+        
+    <%- include('partials/footer.ejs') %>
+
+    <script src="/js/scripts.js"></script>
+</body>
+</html>
